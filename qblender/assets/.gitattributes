@@ -1,0 +1,2 @@
+# the mark is kept here as it is: a few kilobytes, read by every clone
+*.png -filter -diff -merge -text
