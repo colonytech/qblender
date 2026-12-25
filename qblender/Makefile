@@ -17,7 +17,7 @@ GMP_LIBS ?= -lgmp
 CSTD := -std=c11 -Wall -Wextra -Werror -ffp-contract=off
 Q := stack/qbit/nested
 SPEAK := .build/lean/glean/speak.olean
-.PHONY: graph lean stack stack.journey whole clean
+.PHONY: graph lean stack stack.journey whole clean machine.held
 
 whole:
 	@python3 tools/whole.py --check
@@ -47,6 +47,26 @@ stack.journey:
 	@$(CC) $(GMP_CFLAGS) $(CSTD) -O2 $(Q)/main.c $(Q)/graph.c $(Q)/observe.c $(Q)/boundary.c $(Q)/tape.c $(Q)/qrun.c $(Q)/native/pbit/pbit_core.c $(GMP_LIBS) -lm -o .build/qrun
 	@python3 $(Q)/journey.py .build/qrun > .build/journey.txt || { cat .build/journey.txt; exit 1; }
 	@echo "stack: $$(grep -c 'returned$$' .build/journey.txt) programs out and back through one page of 4096 bytes and one bank of 237600, each returned"
+
+# the laws, the holds, the machine and the tools are files that are written, and no rule here makes them
+$(wildcard law/*.lean law/*/*.lean held/* machine/* tools/*): ;
+# the machine: built from what glean prints of every world in law/, and asked what it is
+machine.held: $(SPEAK)
+	@python3 tools/held.py machine
+machine.%: $(SPEAK)
+	@python3 tools/machine.py $*
+# a law held against blender itself, a family, or the members of a struct laid in the nest
+HELD := .build/held.txt
+$(HELD): $(SPEAK) inventory.json $(wildcard law/*.lean law/*/*.lean held/* machine/* tools/held.py tools/machine.py)
+	@python3 tools/held.py all > $@.new && mv $@.new $@
+held.%: $(HELD)
+	@awk -F'\t' -v k="$*" '$$1 == k { print $$2; n = 1 } END { if (!n) print k ": not an item of blender" }' $(HELD)
+laid.%:
+	@echo "$(lastword $(subst ., ,$*)): not laid"
+# blender itself asked again, by whoever has it: the application, or its module in python
+BLENDER ?= $(firstword $(wildcard /Applications/Blender.app/Contents/MacOS/Blender) blender)
+record.%:
+	@if command -v "$(BLENDER)" > /dev/null 2>&1; then "$(BLENDER)" --background --python tools/held.py -- record $* | grep ': blender '; else python3 tools/held.py record $*; fi
 
 clean:
 	rm -rf .build

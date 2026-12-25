@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1280" height="640" viewBox="0 0 1280 640">
+<title>qblender</title>
+<rect width="1280" height="640" fill="#ffffff"/>
+<rect x="28.5" y="28.5" width="1223" height="583" fill="none" stroke="#000000" stroke-opacity="0.12"/>
+<path d="M14.5 28.5H42.5M28.5 14.5V42.5M1237.5 28.5H1265.5M1251.5 14.5V42.5M14.5 611.5H42.5M28.5 597.5V625.5M1237.5 611.5H1265.5M1251.5 597.5V625.5" fill="none" stroke="#000000" stroke-opacity="0.38" stroke-width="1"/>
+<path d="M640 85V555M400 320H880" fill="none" stroke="#000000" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="2 6"/>
+<path transform="translate(640 320) scale(0.8) translate(-256 -256)" d="M64 64H448V448H64ZM96 96H416V416H96ZM213.13 96L416 213.13L298.87 416L96 298.87ZM287.387 138.873L373.127 287.387L224.613 373.127L138.873 224.613ZM193.23 193.23H318.77V318.77H193.23Z" fill="#000000" fill-rule="evenodd"/>
+</svg>
