@@ -11,7 +11,10 @@
   "qbit.program": "at every depth, any finite list of operations with two-sided inverses reads the same at every address as the flat run, and the program then its adjoint returns the state (qbit, nested/proofs/universal.lean)",
   "qbit.state": "any state of any type is split and joined exactly at every depth (qbit, proofs/lean/state.lean)",
   "pbit.window": "a stream of any length passes through one bank a window at a time and unwinds from its end (pbit, proofs/lean/pbit_window.lean)",
-  "revertere": "a word and its way back make a sentence that leaves every place as it was: theorems r0 to r13 (revertere harmonia 1.2.0, zenodo 25631083)",
+  "revertere": "a word and its way back make a sentence that leaves every place as it was: theorems r0 to r14 (revertere harmonia 1.4.0, zenodo 25633004)",
+  "revertere.r14": "a reversible classical program of polynomial length lifts into fixed-boundary flux-bounded quantum polynomial time at unit flux, with nothing erased inside: p = fqp (revertere harmonia 1.4.0, r14, p_eq_fqp)",
+  "glean.phi": "where each rung is the two before it, crossing along the rungs is walking their sum (glean, protocol.lean, fib_ladder)",
+  "glean.orbit": "a sight that tells the points of an orbit from its origin tells every one of them apart (glean, protocol.lean, sight_orbit_injective)",
   "ledger": "no theorem: a measured or counted figure, stated as such"
  },
  "nodes": [
@@ -84,7 +87,8 @@
    ],
    "by": [
     "qbit.program",
-    "pbit.window"
+    "pbit.window",
+    "revertere.r14"
    ],
    "erases": "one instruction in",
    "gate": {
@@ -126,7 +130,8 @@
     "m.instruction"
    ],
    "by": [
-    "glean.ladder"
+    "glean.ladder",
+    "glean.phi"
    ],
    "erases": "0 bits",
    "gate": {
@@ -146,7 +151,8 @@
     "m.store"
    ],
    "by": [
-    "glean.sight"
+    "glean.sight",
+    "glean.orbit"
    ],
    "erases": "one band of pixels out",
    "gate": {
@@ -286,12 +292,38 @@
    "erases": "0 bits",
    "gate": {
     "pinned": {
-     "stack/glean/protocol.lean": "5ee930b6594ce2cfd7c838ba87d660ffe1edea83a989175229b482308a8737de",
+     "stack/glean/protocol.lean": "8cf0dc92deabf3aa79484ca5e463462c75e95f3e04e90a940aa9bdf9fcb8b2aa",
      "stack/glean/speak.lean": "d505ec4e56074cba8af205786e77da0be433789e0270994da4e2540229dfce7d",
      "stack/glean/graph.py": "b8e742df03da98a5b1a64f9f3dba29a22d448aa9018196b22deb1052e7eaac53",
      "stack/glean/nest.h": "02974c3783ba320cc14f22d18733beea3f9cce13c11223c5286b5d04348766ed",
      "stack/qbit/state.lean": "ff7254cbfc729154a690120b08ea03eac8f7023a62f67e93b7f936014eb7155d"
     }
+   }
+  },
+  {
+   "id": "l.protocol",
+   "of": "language",
+   "does": "what a nest, a ladder and a sight are, each proved: a law in every world of a nest is a gate, ticks are crossed on rungs two ways, and an observer moves only what he keeps",
+   "needs": [
+    "l.kernel"
+   ],
+   "by": [
+    "glean.nest",
+    "glean.ladder",
+    "glean.phi",
+    "glean.sight",
+    "glean.orbit"
+   ],
+   "erases": "0 bits",
+   "gate": {
+    "theorem": "stack/glean/protocol.lean",
+    "names": [
+     "glean.nest",
+     "glean.ladder",
+     "glean.sight",
+     "glean.fib_ladder",
+     "glean.sight_orbit_injective"
+    ]
    }
   },
   {

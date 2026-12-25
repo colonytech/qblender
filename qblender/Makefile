@@ -17,10 +17,14 @@ GMP_LIBS ?= -lgmp
 CSTD := -std=c11 -Wall -Wextra -Werror -ffp-contract=off
 Q := stack/qbit/nested
 SPEAK := .build/lean/glean/speak.olean
-.PHONY: graph lean stack stack.journey whole clean machine.held
+.PHONY: graph lean stack stack.journey whole left clean machine.held
 
 whole:
 	@python3 tools/whole.py --check
+
+# what is left, written from the source, the inventory and the printed graph
+left:
+	@python3 tools/left.py
 
 # glean is built from the files the lock names. a law is written in law/, and what stands in native/*.inc is what glean prints of it
 $(SPEAK): stack/glean/step.lean stack/qbit/state.lean stack/glean/protocol.lean stack/glean/speak.lean

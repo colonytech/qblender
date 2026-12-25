@@ -86,7 +86,9 @@ a law passes when three things are so. it is sealed. its cases vary every slot t
 
 ## where it stands
 
-18 of 5,841 nodes pass: the inventory, the language and the stack, five gates of the machine, and six laws. the laws come family by family, until the count is whole.
+19 of 5,842 nodes pass: the inventory, the language and the stack, five gates of the machine, and six laws. the laws come family by family, until the count is whole.
+
+[`qblender/docs/left.md`](qblender/docs/left.md) is the order of what is left, in twelve stages. `make left` writes it from the source of blender, the inventory and the printed graph.
 
 ## layout
 
@@ -96,6 +98,7 @@ a law passes when three things are so. it is sealed. its cases vary every slot t
 - `qblender/held/` holds the cases of each law and blender's answers to them.
 - `qblender/stack/` holds glean, qbit and pbit at the commits in `stack.lock`.
 - `qblender/assets/` holds the mark, and [`qblender/docs/primitive.md`](qblender/docs/primitive.md) draws it from text.
+- `qblender/docs/left.md` holds the order of what is left.
 - the rest of the tree is blender as forked. each law is held against it until it is replaced.
 
 ## run it
@@ -106,6 +109,7 @@ make whole                  # the inventory against the source of blender
 make machine.build          # the machine, from what glean prints
 make held.mesh_operators    # the laws against blender's recorded answers
 make graph                  # every gate, and GRAPH.md
+make left                   # what is left, stage by stage
 ```
 
 it takes a c11 compiler, gmp, python 3 and lean 4.35.0. blender 5.3.1 is asked only by `make record.bmesh`.

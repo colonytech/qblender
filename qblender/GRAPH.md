@@ -2,7 +2,7 @@
 
 qblender is a standalone blender written in glean. this graph is the whole of it and nothing less: every operator, node, modifier, constraint, datablock, struct, editor, format, render kernel and module that blender 5.4 registers in its own source has a node here, under the name blender gives it, with the law or world that is to stand for it. an operator is a law and undo is that law read from its end. the timeline is crossed on its rungs. what blender keeps is a nest of worlds. everything seen is a contact particle. each law is held against blender itself, on every slot blender gives its operator, until blender is no longer beneath it. no node says that it is done: the tool works that out from the files as they stand.
 
-18 of 5841 pass. printed by `tools/graph.py` from `graph.json` (8f324f3c08a7), answers 4981006bde32. no line of it is written by hand.
+19 of 5842 pass. printed by `tools/graph.py` from `graph.json` (95710388f0c5), answers ab962ed07f22. no line of it is written by hand.
 
 ## what it stands on
 
@@ -16,7 +16,10 @@ qblender is a standalone blender written in glean. this graph is the whole of it
 | qbit.program | at every depth, any finite list of operations with two-sided inverses reads the same at every address as the flat run, and the program then its adjoint returns the state (qbit, nested/proofs/universal.lean) |
 | qbit.state | any state of any type is split and joined exactly at every depth (qbit, proofs/lean/state.lean) |
 | pbit.window | a stream of any length passes through one bank a window at a time and unwinds from its end (pbit, proofs/lean/pbit_window.lean) |
-| revertere | a word and its way back make a sentence that leaves every place as it was: theorems r0 to r13 (revertere harmonia 1.2.0, zenodo 25631083) |
+| revertere | a word and its way back make a sentence that leaves every place as it was: theorems r0 to r14 (revertere harmonia 1.4.0, zenodo 25633004) |
+| revertere.r14 | a reversible classical program of polynomial length lifts into fixed-boundary flux-bounded quantum polynomial time at unit flux, with nothing erased inside: p = fqp (revertere harmonia 1.4.0, r14, p_eq_fqp) |
+| glean.phi | where each rung is the two before it, crossing along the rungs is walking their sum (glean, protocol.lean, fib_ladder) |
+| glean.orbit | a sight that tells the points of an orbit from its origin tells every one of them apart (glean, protocol.lean, sight_orbit_injective) |
 | ledger | no theorem: a measured or counted figure, stated as such |
 
 ## machine
@@ -28,10 +31,10 @@ qblender is a standalone blender written in glean. this graph is the whole of it
 | m.whole | what blender is made of is read from its own source, and every item of it has a node here |  | ledger | 0 bits | items | whole: 5709 items of blender 5.4 in 115 families, each with a node | pass |
 | m.cursor | everything a tool holds while it works is one cursor of scalars and pairs within 4,096 bytes | m.whole | glean.cursor | 0 bits |  | machine: every world is a cursor within 4096 bytes, 2 worlds | pass |
 | m.store | everything blender keeps, datablocks, meshes, images and their arrays, is of the nest: a place at every address, equal halves kept once, a world at rest kept nowhere | m.cursor | qbit.state, glean.nest | 0 bits | worlds kept | machine: 36061 halves asked for, 3252 kept, a world at rest kept nowhere | pass |
-| m.instruction | every operator comes in as an instruction through one pbit bank and one qbit page, and the same instruction read from its end takes it back | m.store | qbit.program, pbit.window | one instruction in |  | machine: 107973 instructions out and back, the root, the clock and the page returned | pass |
+| m.instruction | every operator comes in as an instruction through one pbit bank and one qbit page, and the same instruction read from its end takes it back | m.store | qbit.program, pbit.window, revertere.r14 | one instruction in |  | machine: 107973 instructions out and back, the root, the clock and the page returned | pass |
 | m.undo | undo is the law read from its end. no copy of the scene and no history is kept for it, at any depth of undo | m.instruction | glean.returns, revertere | 0 bits | operators undone | machine: 9447 operators undone to the byte with 0 bytes of history kept | pass |
-| m.timeline | the timeline is crossed on its rungs: any frame is as near as any other, forward or back, and no cache is baked | m.instruction | glean.ladder | 0 bits |  | make -s machine.timeline did not say ^machine: frame 10\^18 and back in [0-9]+ bytes, returned to the byte$ | open |
-| m.sight | everything seen is a contact particle with an address. a pixel is an observer whose ray ends on particles: no shader, no mesh of triangles and no graphics card is asked | m.store | glean.sight | one band of pixels out |  | make -s machine.sight did not say ^machine: [0-9]+ observers met [0-9,]+ particles and 0 met none$ | open |
+| m.timeline | the timeline is crossed on its rungs: any frame is as near as any other, forward or back, and no cache is baked | m.instruction | glean.ladder, glean.phi | 0 bits |  | make -s machine.timeline did not say ^machine: frame 10\^18 and back in [0-9]+ bytes, returned to the byte$ | open |
+| m.sight | everything seen is a contact particle with an address. a pixel is an observer whose ray ends on particles: no shader, no mesh of triangles and no graphics card is asked | m.store | glean.sight, glean.orbit | one band of pixels out |  | make -s machine.sight did not say ^machine: [0-9]+ observers met [0-9,]+ particles and 0 met none$ | open |
 | m.touch | keys, pointers and tablets come in as they happen, and what they mean is a law | m.instruction | glean.returns | one touch record in |  | make -s machine.touch did not say ^machine: a touch in is [0-9]+ bytes, laid by a law and taken back$ | open |
 | m.files | a file read is laid into the nest by laws and a file written is read out of it: every byte of a .blend comes back as it went in | m.store | glean.returns, qbit.state | the file, at the boundary |  | make -s machine.files did not say ^machine: [0-9]+ files read and written again, 0 bytes differ$ | open |
 | m.held | a law is held against blender itself, case for case and slot for slot: blender is asked, what it answers is recorded, and the machine is asked again | m.whole | ledger | 0 bits | laws held | machine: 6 laws held against blender 5.3.1 on 496 cases, 0 differ | pass |
@@ -39,12 +42,13 @@ qblender is a standalone blender written in glean. this graph is the whole of it
 
 ## language
 
-2 of 2 pass.
+3 of 3 pass.
 
 | node | what it does | needs | stands on | erased at the boundary | measured | gate says | |
 |---|---|---|---|---|---|---|---|
 | l.kernel | one theorem for every law: out and back is where it began. and one for every nested world: its cursor fits |  | glean.returns, glean.cursor, revertere | 0 bits |  | 1 of 1 files are the ones pinned; 7 of 7 theorems of stack/glean/step.lean stand on allowed axioms | pass |
 | l.speak | the language itself, held at its commit: worlds, the nest they reach, fns, laws that name what they are given, rungs, and the seal | l.kernel | glean.returns, glean.nest, qbit.state | 0 bits |  | 5 of 5 files are the ones pinned | pass |
+| l.protocol | what a nest, a ladder and a sight are, each proved: a law in every world of a nest is a gate, ticks are crossed on rungs two ways, and an observer moves only what he keeps | l.kernel | glean.nest, glean.ladder, glean.phi, glean.sight, glean.orbit | 0 bits |  | 5 of 5 theorems of stack/glean/protocol.lean stand on allowed axioms | pass |
 
 ## stack
 
