@@ -39,6 +39,7 @@ graph: $(SPEAK)
 	-@GLEAN=tools/glean python3 stack/glean/graph.py graph.json --write GRAPH.md
 
 stack:
+	@mkdir -p .build
 	@awk '{print $$1"  "$$2}' stack.lock | { if command -v shasum > /dev/null; then shasum -a 256 -c - ; else sha256sum -c - ; fi; } > .build/stack.txt 2>&1 || { grep -v ': OK$$' .build/stack.txt; exit 1; }
 	@echo "stack: $$(wc -l < stack.lock | tr -d ' ') files, each the one its lock names"
 
